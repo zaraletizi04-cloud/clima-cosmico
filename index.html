@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clima Cósmico</title>
+ 
+  <!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+ 
+  <!-- Bootstrap -->
+<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+ 
+  <!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+ 
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #1a2f23;
+      background-image: url('./img/esteeselbueno.png'); 
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Bebas Neue', sans-serif;
+      overflow-x: hidden;
+    }
+ 
+    .titulo-principal {
+      text-align: center;
+      font-size: 6rem;
+      font-family: 'Alfa Slab One', serif;
+      margin-top: 40px;
+      margin-bottom: 50px;
+      color: #fdf6e3;
+      text-shadow: 6px 12px 0 #000;
+      letter-spacing: 2px;
+    }
+ 
+    .franja-info {
+      background-color: #fdf6e3;
+      color: #5c3d2e;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.4rem;
+      padding: 12px 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      border: 4px solid #d84315;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+      animation: resplandor 2s ease-in-out infinite alternate;
+    }
+ 
+    @keyframes resplandor {
+      from {
+        box-shadow: 0px 4px 12px rgba(216, 67, 21, 0.3);
+        border-color: #d84315;
+      }
+      to {
+        box-shadow: 0px 4px 20px rgba(216, 67, 21, 0.6);
+        border-color: #ff7043;
+      }
+    }
+ 
+    .carta-clima {
+      width: 100%;
+      max-width: 300px;
+      margin: 30px 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.3s ease;
+    }
+ 
+    .carta-clima:hover {
+      transform: scale(1.05);
+    }
+ 
+    .carta-clima img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+ 
+    .valor-clima {
+      margin-top: 12px;
+      background-color: #fdf6e3;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 1.8rem;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #5c3d2e;
+      box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+      animation: aparecer 1s ease-out;
+      text-align: center;
+      width: fit-content;
+      max-width: 90%;
+    }
+ 
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    body::after {
+      content: "";
+      display: block;
+      height: 100px;
+    }
+ 
+    @media (max-width: 768px) {
+      .titulo-principal {
+        font-size: 3.5rem;
+      }
+ 
+      .valor-clima {
+        font-size: 1.5rem;
+        padding: 8px 16px;
+      }
+ 
+      .franja-info {
+        font-size: 1.2rem;
+      }
+    }
+</style>
+</head>
+ 
+<body>
+<div class="container">
+<h1 class="titulo-principal">Clima Cósmico</h1>
+ 
+    <div class="row">
+<div class="col-12 col-md-6 franja-info" id="infoFechaUbicacion">
+        Cargando fecha y ubicación...
+</div>
+</div>
+ 
+    <div class="row justify-content-center">
+<!-- Carta Humedad -->
+<div class="carta-clima">
+<img src="./img/HUM.png" alt="Carta Humedad">
+<div id="HumedadId" class="valor-clima">--%</div>
+</div>
+ 
+      <!-- Carta Temperatura -->
+<div class="carta-clima">
+<img src="./img/TEMP.png" alt="Carta Temperatura">
+<div id="TemperaturaId" class="valor-clima">--°C</div>
+</div>
+ 
+      <!-- Carta Presión -->
+<div class="carta-clima">
+<img src="./img/PRES.png" alt="Carta Presión">
+<div id="PresionId" class="valor-clima">---- mmHg</div>
+</div>
+</div>
+</div>
+ 
+  <!-- Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" crossorigin="anonymous"></script>
+ 
+  <!-- Script personalizado -->
+
+<script src="./js/FirebaseBMP280.js"></script>
+
+</body>
+</html>
